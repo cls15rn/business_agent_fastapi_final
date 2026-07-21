@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ app_name }}</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<main class="container">
+    <header>
+        <h1>Business Agent</h1>
+        <p>ReAct → RAG → A2A → LangGraph → MCP 통합 FastAPI 앱</p>
+    </header>
+    <section class="panel controls">
+        <label>LLM 공급자
+            <select id="provider"><option value="openai">OpenAI</option><option value="gemini">Gemini</option></select>
+        </label>
+        <label>Thread ID<input id="threadId" value="business-session"></label>
+    </section>
+    <section class="panel">
+        <label for="message">질문</label>
+        <textarea id="message" rows="5" placeholder="예: 2026-05 월간 매출 보고서와 차트를 생성해 줘"></textarea>
+        <button id="sendButton">통합 에이전트 실행</button>
+    </section>
+    <section class="panel">
+        <h2>답변</h2>
+        <pre id="answer">질문을 입력하세요.</pre>
+    </section>
+    <section class="panel grid">
+        <div><h2>실행 경로</h2><pre id="route">-</pre></div>
+        <div><h2>실행 추적</h2><pre id="trace">-</pre></div>
+    </section>
+
+    <!-- ===== Prompt Engineering 실습 ===== -->
+    <section class="panel lab">
+        <h2>Prompt Engineering 실습</h2>
+        <p class="lab-desc">같은 질문이라도 Prompt 유형·Temperature·Top_p·Few-shot 설정에 따라 결과가 어떻게 달라지는지 비교해 보세요.</p>
+
+        <div class="lab-row">
+            <label>Prompt 유형
+                <select id="promptType">
+                    <option value="basic">기본 Prompt</option>
+                    <option value="expert">전문가 Prompt</option>
+                    <option value="friendly">친절한 설명 Prompt</option>
+                    <option value="step_by_step">단계별 사고 Prompt</option>
+                    <option value="json">JSON 출력 Prompt</option>
+                </select>
+            </label>
+            <label>LLM 공급자
+                <select id="labProvider">
+                    <option value="openai">OpenAI</option>
+                    <option value="gemini">Gemini</option>
+                </select>
+            </label>
+        </div>
+
+        <div class="lab-row">
+            <label>Temperature <span id="tempValue" class="lab-badge">0.7</span>
+                <input type="range" id="temperature" min="0" max="1" step="0.1" value="0.7">
+            </label>
+            <label>Top_p <span id="topPValue" class="lab-badge">1.0</span>
+                <input type="range" id="topP" min="0" max="1" step="0.05" value="1.0">
+            </label>
+        </div>
+
+        <label for="systemPrompt">System Prompt <small>(유형 선택 시 자동 입력 · 직접 수정 가능)</small></label>
+        <textarea id="systemPrompt" rows="3"></textarea>
+
+        <label for="customInstruction">수행 지시문 <small>(자동 입력 · 직접 수정 가능)</small></label>
+        <textarea id="customInstruction" rows="2"></textarea>
+
+        <label for="fewShot">Few-shot 예시 <small>(선택 · "Q: ..." / "A: ..." 줄로 작성)</small></label>
+        <textarea id="fewShot" rows="4" placeholder="Q: 배송은 얼마나 걸리나요?&#10;A: 평균 1~3일 소요되며, 도서산간 지역은 1~2일 추가됩니다. (근거: faq.csv F01)&#10;Q: 환불은 언제 처리되나요?&#10;A: 반품 상품 회수 확인 후 3영업일 이내 결제수단으로 환불됩니다. (근거: faq.csv F03)"></textarea>
+
+        <label for="promptMessage">질문</label>
+        <textarea id="promptMessage" rows="3" placeholder="예: 환불 정책의 핵심을 설명해 줘"></textarea>
+
+        <button id="promptRunButton">Prompt 실행</button>
+
+        <h3>실습 결과</h3>
+        <pre id="promptResult">Prompt 유형을 선택하고 질문을 입력한 뒤 실행하세요.</pre>
+        <pre id="promptConfig" class="lab-config">-</pre>
+    </section>
+
+    <footer><a href="/docs" target="_blank">Swagger 열기</a> · <a href="/api/v1/a2a/agents" target="_blank">A2A 카드</a></footer>
+</main>
+<script src="/static/app.js"></script>
+</body>
+</html>
